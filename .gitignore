@@ -1,0 +1,26 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# macOS files
+.DS_Store
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Private datasets and patient records
+*.csv
+*.xlsx
+*.xls
+
+# Temporary files
+.ipynb_checkpoints/
+*.log

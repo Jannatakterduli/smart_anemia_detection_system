@@ -1,0 +1,47 @@
+{
+  "sklearn_version": "1.6.1",
+  "features_with_hb": [
+    "Age_years",
+    "Gender",
+    "Hb",
+    "RBC",
+    "HCT",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW",
+    "WBC",
+    "Platelet"
+  ],
+  "features_without_hb": [
+    "Age_years",
+    "Gender",
+    "RBC",
+    "HCT",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW",
+    "WBC",
+    "Platelet"
+  ],
+  "gender_encoding": {
+    "F": 0,
+    "M": 1
+  },
+  "anemia_classes": {
+    "0": "No anemia",
+    "1": "Anemia"
+  },
+  "severity_classes": {
+    "0": "No anemia",
+    "1": "Mild",
+    "2": "Moderate",
+    "3": "Severe"
+  },
+  "best_models": {
+    "anemia_with_hb": "Decision Tree",
+    "anemia_without_hb": "Logistic Regression",
+    "severity_without_hb": "Logistic Regression"
+  }
+}
