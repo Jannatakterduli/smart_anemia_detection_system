@@ -1,8 +1,5 @@
-
 import math
 
-
-# Exact feature order from the model training notebook
 FEATURES_WITH_HB = [
     "Age_years",
     "Gender",
@@ -21,17 +18,12 @@ FEATURES_WITHOUT_HB = [
     "Age_years",
     "Gender",
     "RBC",
-    "HCT",
     "MCV",
-    "MCH",
-    "MCHC",
     "RDW",
     "WBC",
     "Platelet"
 ]
 
-
-# Basic input limits for validation, not clinical reference ranges
 INPUT_LIMITS = {
     "Age_years": (0.5, 65),
     "Hb": (0, 30),
@@ -145,7 +137,7 @@ def get_model_features(cleaned_data, include_hb=True):
         Returns 11 features.
 
     include_hb=False:
-        Returns 10 features.
+        Returns 7 features (no Hb, HCT, MCH or MCHC).
     """
 
     feature_names = (

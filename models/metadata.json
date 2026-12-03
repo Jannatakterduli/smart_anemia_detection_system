@@ -17,10 +17,7 @@
     "Age_years",
     "Gender",
     "RBC",
-    "HCT",
     "MCV",
-    "MCH",
-    "MCHC",
     "RDW",
     "WBC",
     "Platelet"
@@ -41,7 +38,30 @@
   },
   "best_models": {
     "anemia_with_hb": "Decision Tree",
-    "anemia_without_hb": "Logistic Regression",
+    "anemia_without_hb": "SVM",
     "severity_without_hb": "Logistic Regression"
+  },
+  "test_metrics": {
+    "anemia_with_hb": {
+      "Accuracy": 0.9930795847750865,
+      "Precision": 0.9855072463768116,
+      "Recall": 1.0,
+      "F1": 0.9927007299270073,
+      "ROC-AUC": 0.9934640522875817
+    },
+    "anemia_without_hb": {
+      "Accuracy": 0.903114186851211,
+      "Precision": 0.86,
+      "Recall": 0.9485294117647058,
+      "F1": 0.9020979020979021,
+      "ROC-AUC": 0.9657823913879278
+    },
+    "severity_without_hb": {
+      "Accuracy": 0.7716262975778547,
+      "Precision": 0.6751672240802676,
+      "Recall": 0.7948622486969471,
+      "F1": 0.7082353650449147,
+      "ROC-AUC": 0.9332510410218426
+    }
   }
 }

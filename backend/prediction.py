@@ -1,4 +1,3 @@
-
 import joblib
 import pandas as pd
 
@@ -25,17 +24,50 @@ SEVERITY_LABELS = {
 
 
 # Actual model filenames
+# - "with Hb" models are noise-aware: trained with simulated Hb analyser
+#   error (SD 0.2 g/dL), so patients near a WHO cut-off get lower confidence.
+# - "anemia without Hb" is calibrated; "severity without Hb" uses
+#   interaction features (polynomial logistic regression).
 MODEL_FILES = {
-    "anemia_with_hb": "anemia_model_with_hb.joblib",
-    "anemia_without_hb": "anemia_model_without_hb.joblib",
-    "severity_with_hb": "severity_model_with_hb.joblib",
-    "severity_without_hb": "severity_model_without_hb.joblib"
+    "anemia_with_hb": "anemia_model_with_hb_noiseaware.joblib",
+    "anemia_without_hb": "anemia_model_without_hb_calibrated.joblib",
+    "severity_with_hb": "severity_model_with_hb_noiseaware.joblib",
+    "severity_without_hb": "severity_model_without_hb_improved.joblib"
 }
+
+# Which feature list each model must receive
+MODEL_FEATURES = {
+    "anemia_with_hb": FEATURES_WITH_HB,
+    "anemia_without_hb": FEATURES_WITHOUT_HB,
+    "severity_with_hb": FEATURES_WITH_HB,
+    "severity_without_hb": FEATURES_WITHOUT_HB
+}
+
+
+def check_model_features(model_name, model):
+    """
+    Make sure the saved model was trained on the same features
+    that preprocessing.py sends. Catches old model files early.
+    """
+
+    trained_on = getattr(model, "feature_names_in_", None)
+
+    if trained_on is None:
+        return
+
+    expected = MODEL_FEATURES[model_name]
+
+    if list(trained_on) != list(expected):
+        raise ValueError(
+            f"Model '{model_name}' was trained on {list(trained_on)}, "
+            f"but the website sends {expected}. "
+            "Upload the model files from the updated notebook."
+        )
 
 
 def load_models(models_dir=None):
     """
-    Load all four saved ML pipelines.
+    Load the four saved ML pipelines.
 
     The pipelines already contain their preprocessing steps.
     Do not apply another scaler or imputer.
@@ -59,7 +91,9 @@ def load_models(models_dir=None):
                 f"Model file not found: {model_path}"
             )
 
-        models[model_name] = joblib.load(model_path)
+        model = joblib.load(model_path)
+        check_model_features(model_name, model)
+        models[model_name] = model
 
     return models
 
@@ -104,7 +138,7 @@ def predict_one(model, features, feature_names, label_map):
 def predict_all_models(cleaned_data, models):
     """
     Generate anemia and severity predictions
-    using all four saved models.
+    using the four saved models.
 
     cleaned_data must be prepared using preprocessing.py.
     """

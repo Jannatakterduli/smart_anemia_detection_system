@@ -141,15 +141,16 @@ with st.form("cbc_form"):
     min_value=0.0,
     max_value=65.0,
     value=None,
-    step=0.5,
-    placeholder="Enter age"
+    step=1.0,
+    placeholder="Enter age",
 )
 
     with col2:
         gender = st.selectbox(
     "Gender",
     ["Female", "Male"],
-    index=0
+    index=None,
+    placeholder="Enter Gender",
 )
 
     st.subheader("CBC Parameters")
@@ -161,21 +162,24 @@ with st.form("cbc_form"):
             "Hemoglobin (g/dL)",
             min_value=0.0,
             max_value=30.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
         )
 
         rbc = st.number_input(
             "RBC (×10¹²/L)",
             min_value=0.0,
             max_value=15.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
         )
 
         hct = st.number_input(
             "HCT (%)",
             min_value=0.0,
             max_value=100.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
         )
 
     with col2:
@@ -183,21 +187,24 @@ with st.form("cbc_form"):
             "MCV (fL)",
             min_value=0.0,
             max_value=200.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
         )
 
         mch = st.number_input(
             "MCH (pg)",
             min_value=0.0,
             max_value=100.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
         )
 
         mchc = st.number_input(
             "MCHC (g/dL)",
             min_value=0.0,
             max_value=50.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
         )
 
     with col3:
@@ -205,21 +212,25 @@ with st.form("cbc_form"):
             "RDW (%)",
             min_value=0.0,
             max_value=100.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
         )
 
         wbc = st.number_input(
             "WBC (×10⁹/L)",
             min_value=0.0,
             max_value=200.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
         )
 
         platelet = st.number_input(
             "Platelet (×10⁹/L)",
             min_value=0.0,
             max_value=2000.0,
-            value=0.0
+            value=None,
+            placeholder="Enter value",
+            
         )
 
     submitted = st.form_submit_button(
