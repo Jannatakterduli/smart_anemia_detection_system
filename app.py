@@ -344,16 +344,9 @@ if submitted:
 
         for model_name, result in ml_results.items():
 
-            confidence = result["confidence"]
-
             prediction_rows.append({
                 "Model": model_name.replace("_", " ").title(),
-                "Prediction": result["label"],
-                "Confidence": (
-                    f"{confidence}%"
-                    if confidence is not None
-                    else "Not available"
-                )
+                "Prediction": result["label"]
             })
 
         prediction_df = pd.DataFrame(prediction_rows)
@@ -364,10 +357,6 @@ if submitted:
             hide_index=True
         )
 
-        st.caption(
-            "ML predictions are experimental model outputs. "
-            "Confidence is not a measure of clinical certainty."
-        )
 
         # CBC analysis
         st.subheader("3. CBC Parameter Analysis")
@@ -415,6 +404,6 @@ if submitted:
 st.divider()
 
 st.markdown(
-    "<center>Smart Anemia Detection System | Academic Project</center>",
+    "<center>Smart Anemia Detection System</center>",
     unsafe_allow_html=True
 )
