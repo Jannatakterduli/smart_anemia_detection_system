@@ -342,7 +342,21 @@ if submitted:
 
         prediction_rows = []
 
+        # Models that should not be shown in the results table
+        HIDDEN_MODELS = {"severity_with_hb"}
+
         for model_name, result in ml_results.items():
+
+            # Normalize the key so "Severity With Hb", "severity-with-hb",
+            # etc. are all matched
+            normalized_name = (
+                model_name.strip().lower()
+                .replace(" ", "_")
+                .replace("-", "_")
+            )
+
+            if normalized_name in HIDDEN_MODELS:
+                continue
 
             prediction_rows.append({
                 "Model": model_name.replace("_", " ").title(),
