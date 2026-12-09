@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 
@@ -7,6 +6,12 @@ from backend.who_classification import classify_anemia
 from backend.prediction import load_models, predict_all_models
 from backend.cbc_analysis import analyze_cbc
 from backend.recommendations import get_recommendations
+from backend.explainability import (
+    load_background,
+    explain_all_models,
+    waterfall_figure
+)
+import matplotlib.pyplot as plt
 
 
 # -----------------------------------------
@@ -106,6 +111,11 @@ st.markdown("""
 @st.cache_resource
 def get_models():
     return load_models()
+
+
+@st.cache_resource
+def get_shap_background():
+    return load_background()
 
 
 # -----------------------------------------
@@ -372,8 +382,64 @@ if submitted:
         )
 
 
+        # SHAP explanations
+        st.subheader("3. Why Did the Models Predict This? (SHAP)")
+
+        st.caption(
+            "Each bar shows how much one value pushed the model's "
+            "probability up (red) or down (blue) compared with an "
+            "average patient. This explains the model's reasoning, "
+            "not the medical cause."
+        )
+
+        shown_models = [
+            name for name in ml_results
+            if name not in HIDDEN_MODELS
+        ]
+
+        try:
+            with st.spinner("Calculating SHAP explanations..."):
+                shap_results = explain_all_models(
+                    cleaned_data,
+                    models,
+                    ml_results,
+                    get_shap_background(),
+                    model_names=shown_models
+                )
+
+            tabs = st.tabs([
+                name.replace("_", " ").title()
+                for name in shap_results
+            ])
+
+            for tab, (model_name, info) in zip(tabs, shap_results.items()):
+                with tab:
+                    st.write(
+                        f"Explaining the probability of "
+                        f"**{info['class_label']}**: "
+                        f"average patient {info['base_value'] * 100:.1f}% "
+                        f"→ this patient {info['probability'] * 100:.1f}%."
+                    )
+
+                    fig = waterfall_figure(
+                        info["explanation"],
+                        f"{model_name.replace('_', ' ').title()} — "
+                        f"{info['class_label']}"
+                    )
+                    st.pyplot(fig)
+                    plt.close(fig)
+
+                    for line in info["words"]:
+                        st.write("•", line)
+
+        except FileNotFoundError as error:
+            st.info(f"SHAP explanations are unavailable: {error}")
+
+        except Exception as error:
+            st.warning(f"SHAP explanations could not be calculated: {error}")
+
         # CBC analysis
-        st.subheader("3. CBC Parameter Analysis")
+        st.subheader("4. CBC Parameter Analysis")
 
         cbc_df = pd.DataFrame(cbc_results)
 
@@ -384,7 +450,7 @@ if submitted:
         )
 
         # Recommendations
-        st.subheader("4. General Recommendations")
+        st.subheader("5. General Recommendations")
 
         st.info(recommendations["level"])
 
