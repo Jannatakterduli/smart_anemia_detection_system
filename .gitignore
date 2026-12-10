@@ -18,6 +18,7 @@ __pycache__/
 
 # Private datasets and patient records
 *.csv
+!models/shap_background.csv
 *.xlsx
 *.xls
 
